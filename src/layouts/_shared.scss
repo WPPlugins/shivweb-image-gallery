@@ -1,0 +1,12 @@
+// Selectors every layout stylesheet shares.
+
+// Core styles gallery images with an ID selector inside :not() to raise
+// their priority. These selectors use the same trick plus .swig-gallery,
+// so they win no matter which stylesheet loads first.
+$gallery: ".wp-block-gallery.has-nested-images.swig-gallery";
+$image: "figure.wp-block-image:not(#swig-image)";
+
+// Core sizes gallery images with width rules up to two ID selectors
+// strong, for example for two images with no column count. Where a plugin
+// layout sizes the images itself, this beats them.
+$sized-image: "figure.wp-block-image:not(#swig-image):not(#swig-sized):not(#swig-cols)";

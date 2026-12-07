@@ -1,0 +1,379 @@
+// Lightbox styles. Shipped with the lightbox script, never with the page, so
+// Remove Unused CSS features cannot strip them. Selectors start with
+// .swig-lb to win over theme rules for img and button. Buttons also carry
+// :not(#swig-lb), because some themes style every button with long
+// selectors such as button:not(:hover):not(:active).
+
+.swig-lb {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	background: transparent;
+	color: var(--swig-fg, #fff);
+	font-family: system-ui, sans-serif;
+
+	// Small screen rules follow the lightbox's width, which is less than
+	// the window's while the page is pinch zoomed.
+	container-type: inline-size;
+
+	// The lightbox handles one finger drags and swipes. A two finger pinch
+	// zooms the page, as everywhere else on it, so a visitor can always
+	// zoom in on the caption or back out. Only the image takes the pinch,
+	// while the lightbox can zoom it.
+	touch-action: pinch-zoom;
+	user-select: none;
+
+	&::backdrop {
+		background: transparent;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	.swig-lb__backdrop {
+		position: absolute;
+		inset: 0;
+		background: var(--swig-overlay, #000);
+		opacity: var(--swig-opacity, 0.9);
+	}
+
+	.swig-lb__stage {
+		position: absolute;
+		margin: 0;
+	}
+
+	&.is-zoomable:not(.is-page-zoomed) .swig-lb__stage {
+		touch-action: none;
+	}
+
+	// The zoom maths measures from the top left corner, in right to left
+	// pages too. Through a variable, so the right to left stylesheet keeps it.
+	.swig-lb__layer {
+		--swig-lb-origin: 0 0;
+		position: absolute;
+		inset: 0;
+		transform-origin: var(--swig-lb-origin);
+	}
+
+	&.is-zoomable .swig-lb__stage {
+		cursor: zoom-in;
+	}
+
+	&.is-zoomed .swig-lb__stage {
+		cursor: zoom-out;
+	}
+
+	&.is-zoomed .swig-lb__layer {
+		will-change: transform;
+	}
+
+	.swig-lb__img {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		object-fit: contain;
+		-webkit-user-drag: none;
+	}
+
+	.swig-lb__full {
+		opacity: 0;
+		transition: opacity 0.2s ease;
+
+		&.is-loaded {
+			opacity: 1;
+		}
+	}
+
+	.swig-lb__button:not(#swig-lb) {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+
+		// The icon in the text colour on a plate of the other colour, so
+		// it reads on any overlay and over a light or dark image.
+		background: var(--swig-plate, rgb(0 0 0 / 60%));
+		color: var(--swig-fg, #fff);
+		cursor: pointer;
+		text-decoration: none;
+		box-shadow: none;
+
+		&:hover {
+			box-shadow: inset 0 0 0 22px rgb(128 128 128 / 25%);
+		}
+
+		// A ring in both colours, so one of them always stands out.
+		&:focus-visible {
+			outline: 2px solid var(--swig-fg, #fff);
+			outline-offset: 2px;
+			box-shadow: 0 0 0 4px var(--swig-fg2, #000);
+		}
+
+		// Some themes ring every focused button, also after a mouse click.
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		&[aria-disabled="true"] {
+			opacity: 0.35;
+			cursor: default;
+		}
+
+		svg {
+			width: 22px;
+			height: 22px;
+			fill: none;
+			stroke: currentcolor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+	}
+
+	// Wraps in a lightbox too narrow for every button, as on a pinch
+	// zoomed phone.
+	.swig-lb__toolbar {
+		position: absolute;
+		top: 6px;
+		right: 6px;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 4px;
+		max-width: calc(100% - 12px);
+	}
+
+	.swig-lb__prev,
+	.swig-lb__next {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.swig-lb__prev {
+		left: 14px;
+	}
+
+	.swig-lb__next {
+		right: 14px;
+	}
+
+	.swig-lb__counter {
+		position: absolute;
+		top: 18px;
+		left: 18px;
+		font-size: 14px;
+		font-variant-numeric: tabular-nums;
+		line-height: 20px;
+	}
+
+	.swig-lb__live {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.swig-lb__bottom {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+	}
+
+	.swig-lb__thumbs {
+		display: flex;
+		justify-content: safe center;
+		gap: 6px;
+		overflow-x: auto;
+		padding: 8px 16px;
+		scrollbar-width: none;
+		touch-action: pan-x pinch-zoom;
+	}
+
+	// The current marker and the focus ring take the text colour. Themes
+	// often give buttons a dark text colour, which vanished here.
+	.swig-lb__thumb:not(#swig-lb) {
+		flex: 0 0 auto;
+		color: var(--swig-fg, #fff);
+		width: 56px;
+		height: 56px;
+		margin: 0;
+		padding: 0;
+		border: 2px solid transparent;
+		border-radius: 4px;
+		background: none;
+		opacity: 0.55;
+		cursor: pointer;
+		overflow: hidden;
+
+		&[aria-current="true"] {
+			border-color: currentcolor;
+			opacity: 1;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+			box-shadow: 0 0 0 4px var(--swig-fg2, #000);
+		}
+
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			max-width: none;
+			object-fit: cover;
+		}
+	}
+
+	.swig-lb__caption {
+		max-height: 30vh;
+		overflow: auto;
+		padding: 8px 16px 16px;
+		font-size: 15px;
+		line-height: 1.5;
+		text-align: center;
+		user-select: text;
+		touch-action: pan-y pinch-zoom;
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+}
+
+@container (max-width: 599px) {
+
+	.swig-lb .swig-lb__prev,
+	.swig-lb .swig-lb__next {
+		width: 40px;
+		height: 40px;
+	}
+
+	.swig-lb .swig-lb__prev {
+		left: 6px;
+	}
+
+	.swig-lb .swig-lb__next {
+		right: 6px;
+	}
+}
+
+// An overlay that text cannot read well on, such as a mid grey or a
+// see-through one: the thumbnails, caption and counter go on a plate.
+.swig-lb.is-plated {
+
+	.swig-lb__thumbs,
+	.swig-lb__caption,
+	.swig-lb__counter {
+		background: var(--swig-plate, rgb(0 0 0 / 60%));
+	}
+
+	.swig-lb__counter {
+		padding: 0 8px;
+		border-radius: 4px;
+	}
+}
+
+// The full size file did not load: say so and link to the file, on a
+// plate, because the dimmed page image is still behind it.
+.swig-lb .swig-lb__error {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: calc(100% - 32px);
+	margin: 0;
+	padding: 8px 14px;
+	border-radius: 6px;
+	background: var(--swig-plate, rgb(0 0 0 / 60%));
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	user-select: text;
+
+	a {
+		color: inherit;
+		text-decoration: underline;
+	}
+}
+
+.swig-lb.is-error .swig-lb__placeholder {
+	opacity: 0.25;
+}
+
+// Nothing to show yet: a spinner, after a short wait, so a quick load
+// never flashes it.
+.swig-lb.is-loading .swig-lb__stage::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	box-sizing: border-box;
+	width: 36px;
+	height: 36px;
+	margin: -18px 0 0 -18px;
+	border: 3px solid currentcolor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	// On a plate, so it reads over any overlay and page.
+	background: var(--swig-plate, rgb(0 0 0 / 60%));
+	box-shadow: 0 0 0 6px var(--swig-plate, rgb(0 0 0 / 60%));
+	animation: swig-lb-appear 0.2s 0.4s both, swig-lb-spin 0.8s linear infinite;
+}
+
+@keyframes swig-lb-appear {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes swig-lb-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.swig-lb .swig-lb__full {
+		transition: none;
+	}
+
+	// A slow fade instead of a turn.
+	.swig-lb.is-loading .swig-lb__stage::after {
+		animation: swig-lb-appear 1.2s 0.4s infinite alternate both;
+	}
+}

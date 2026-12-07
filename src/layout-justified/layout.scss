@@ -1,0 +1,54 @@
+@use "../layouts/shared" as *;
+
+// Justified rows. Each image grows in proportion to its shape, so the
+// images of a row share one height and the row fills the width. Rows
+// start at the row height, lowered where landscape photos would not
+// share a row at that height, and grow from there; how many fit
+// decides each row's height, so rows are of similar height, not one. An
+// image too wide or too tall to share a row grows up to 1.6 times the
+// row height, or to the gallery's width while under 300px tall, then
+// stops instead of blowing up. The last row keeps
+// the starting height and leaves the rest of the line empty.
+
+#{$gallery}.swig-justified {
+	--swig-h: var(--swig-row-h, 240px);
+	--swig-hn: var(--swig-row-n, 240);
+
+	flex-wrap: wrap;
+	column-gap: var(--swig-gap);
+	row-gap: var(--swig-rgap);
+
+	#{$image} {
+		// The starting height: the row height, lowered in proportion on a
+		// gallery under 960px wide, so at the default 240 two 16:9 photos
+		// fit a row, and no higher than two 16:9 photos allow side by
+		// side. Never under 60% of the row height or 100px, which win over
+		// both.
+		--swig-start: min(var(--swig-h), max(min(calc((100% - var(--swig-gap)) / 3.6), calc((100% - var(--swig-gap)) * var(--swig-hn) / 960)), calc(var(--swig-h) * 0.6), 100px));
+
+		// An image wider than the gallery at that height starts at the
+		// gallery's width, so the spacer never needs a line of its own.
+		// Grow factors are the shapes times 100: a line whose factors add
+		// up to less than 1, as one portrait alone, would hand out only
+		// that share of its free space.
+		flex: calc(var(--swig-r, 1) * 100) 1 min(calc(var(--swig-r, 1) * var(--swig-start)), 100%);
+		// An image alone on its row may grow to 1.6 times the row height,
+		// or to the gallery's width while it stays under 300px tall.
+		max-width: max(calc(var(--swig-r, 1) * var(--swig-h) * 1.6), min(100%, calc(var(--swig-r, 1) * 300px)));
+		aspect-ratio: var(--swig-r, 1);
+	}
+
+	// The last item, so it takes the free space of the last row only. The
+	// negative margin cancels the gap before it, so it never needs a line
+	// of its own.
+	&::after {
+		content: "";
+		flex: 1000000 1 0;
+		margin-inline-start: calc(var(--swig-gap) * -1);
+	}
+
+	// The gallery caption stays below the spacer.
+	> figcaption {
+		order: 1;
+	}
+}

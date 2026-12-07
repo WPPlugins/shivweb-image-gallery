@@ -1,0 +1,138 @@
+@use "../layouts/shared" as *;
+
+// Masonry. The gallery is a size container and the lanes measure rows in
+// twentieths of a column width, see Layouts::MASONRY_UNITS. The server
+// writes each image's height in those units, so the browser drops every
+// image into the shortest column, in reading order, before any image
+// loads. Each image fills its rows less the gap below it, so the gap is
+// exact and the rounding to whole rows only changes the crop.
+
+#{$gallery}.swig-masonry {
+	display: block;
+	container-type: inline-size;
+
+	> .swig-lanes,
+	&.block-editor-block-list__layout {
+		--swig-u: calc((100cqi - (var(--swig-c) - 1) * var(--swig-gap)) / var(--swig-c) / 20);
+
+		display: grid;
+		grid-template-columns: repeat(var(--swig-c), minmax(0, 1fr));
+		grid-auto-rows: var(--swig-u);
+		column-gap: var(--swig-gap);
+		row-gap: 0;
+	}
+
+	// No gap below the last image of a column. The size container keeps
+	// this margin inside the gallery.
+	> .swig-lanes {
+		margin-bottom: calc(var(--swig-rgap) * -1);
+	}
+
+	> .swig-lanes > #{$sized-image},
+	&.block-editor-block-list__layout > #{$sized-image} {
+		align-self: stretch;
+		width: auto;
+		height: auto;
+		margin: 0 0 var(--swig-rgap);
+		// The image's rows plus the gap below it, rounded once by the
+		// browser. Older browsers count the gap as two rows, a tenth of a
+		// column, and the crop takes up the difference.
+		grid-row-end: span calc(var(--swig-span, 20) + var(--swig-gap-rows, 2));
+	}
+
+	// Collapses with the margin above it to one row gap.
+	> figcaption {
+		margin-top: var(--swig-rgap);
+	}
+
+	// In the editor the gallery itself is the grid. Its caption and the
+	// add image button take a full row.
+	&.block-editor-block-list__layout > :is(figcaption, .block-list-appender) {
+		grid-column: 1 / -1;
+	}
+}
+
+// Inside a Row or Stack the gallery is a flex item. A size container has no
+// content width of its own, so without a set width it shrinks to nothing.
+// :where() keeps this weaker than the Fixed and Fill widths an editor can
+// give a block inside a Row.
+:where(.is-layout-flex) > #{$gallery}.swig-masonry {
+	width: 100%;
+}
+
+// The same for a Group, Columns or other block that holds a masonry
+// gallery and is itself the flex item: it shrinks to its content, which a
+// size container does not give it. No weight at all, and blocks with a
+// Fixed or Fill width are left alone.
+:where(.is-layout-flex) > :where(:not(.swig-masonry, [class*="wp-container-content-"]):has(.swig-masonry)) {
+	width: 100%;
+}
+
+// In a Stack, Fixed and Fill set only the height, so such a block still
+// needs the full width there.
+:where(.is-layout-flex.is-vertical) > :where(:not(.swig-masonry):has(.swig-masonry)) {
+	width: 100%;
+}
+
+// In a Stack, the available width less its side margins, where the
+// browser knows the keyword.
+:where(.is-layout-flex.is-vertical) > #{$gallery}.swig-masonry {
+	width: -webkit-fill-available;
+	width: -moz-available;
+	width: stretch;
+}
+
+// A masonry gallery stretched to the full width keeps its padding inside
+// that width.
+:where(.is-layout-flex) > #{$gallery}.swig-masonry {
+	box-sizing: border-box;
+}
+
+// In a Row that does not wrap, a neighbour with a wide natural size, such
+// as an image or a grid gallery, still squeezes it to nothing, because
+// flex items shrink in proportion to their natural size. So every Fit width
+// item in that row starts from the same share, half with two items, a third
+// with three and so on. When the row is short of space, they all give up
+// the same amount, so no item is pushed to nothing for the others. A
+// neighbour never grows past its natural width and the masonry takes what
+// is left. Nothing sets a minimum width, so the row never gets wider than
+// it is, whatever the number of items or the gap. Core adds a
+// wp-container-content class only when the editor chose a Fixed or Fill
+// width, and those blocks stay untouched. Browsers without :has() keep the
+// full width start.
+$nowrap-row: ".is-layout-flex.is-nowrap:not(.is-vertical)";
+$fit-masonry: "#{$gallery}.swig-masonry:not([class*='wp-container-content-'])";
+$fit-neighbour: ":not(.swig-masonry, [class*='wp-container-content-'])";
+
+:where(#{$nowrap-row}) > #{$fit-masonry} {
+	flex: 1 1 100%;
+}
+
+:where(#{$nowrap-row}:has(> #{$fit-masonry})) > #{$fit-neighbour} {
+	flex-grow: 1;
+	max-width: max-content;
+}
+
+// A Fit block that holds a masonry gallery is no ordinary neighbour: its
+// natural width is 0, so it may not be held to it.
+:where(#{$nowrap-row}) > :not(.swig-masonry, [class*="wp-container-content-"]):has(.swig-masonry) {
+	max-width: none;
+}
+
+@each $count, $share in (2: 50%, 3: 33.333%, 4: 25%, 5: 20%) {
+	:where(#{$nowrap-row}:has(> :nth-child(#{$count}))) > #{$fit-masonry},
+	:where(#{$nowrap-row}:has(> :nth-child(#{$count})):has(> #{$fit-masonry})) > #{$fit-neighbour} {
+		flex-basis: $share;
+	}
+}
+
+// The gap in row units. tan(atan2(a, b)) is a divided by b as a plain
+// number, which current browsers work out even where they cannot divide
+// one length by another, as in Firefox. The cap keeps a gallery with no
+// width yet from asking for endless rows. The test uses a container unit
+// so the minifier leaves it alone.
+@supports (z-index: calc(tan(atan2(1cqi, 1px)))) {
+	#{$gallery}.swig-masonry #{$image} {
+		--swig-gap-rows: min(100, tan(atan2(var(--swig-rgap), var(--swig-u))));
+	}
+}

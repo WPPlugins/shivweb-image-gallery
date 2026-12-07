@@ -1,0 +1,648 @@
+# Copyright (C) 2026 ShivWeb
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ShivWeb Image Gallery 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shivweb-image-gallery\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T01:52:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shivweb-image-gallery\n"
+
+#. Plugin Name of the plugin
+#: shivweb-image-gallery.php
+#: includes/class-admin.php:82
+#: includes/class-admin.php:83
+msgid "ShivWeb Image Gallery"
+msgstr ""
+
+#. Description of the plugin
+#: shivweb-image-gallery.php
+msgid "A fast lightbox and extra gallery layouts for the core Image and Gallery blocks. No jQuery, no external libraries."
+msgstr ""
+
+#. Author of the plugin
+#: shivweb-image-gallery.php
+msgid "ShivWeb"
+msgstr ""
+
+#. Author URI of the plugin
+#: shivweb-image-gallery.php
+msgid "https://profiles.wordpress.org/shivweb/"
+msgstr ""
+
+#. translators: %s: Link to the plugin's settings page.
+#: includes/class-admin.php:62
+#, php-format
+msgid "ShivWeb Image Gallery is active, and the lightbox is now on for every image in your posts and pages. You can switch it off in %s."
+msgstr ""
+
+#. translators: Where the settings page is in the admin menu: the Settings menu, then the plugin's page.
+#: includes/class-admin.php:67
+msgid "Settings > ShivWeb Image Gallery"
+msgstr ""
+
+#: includes/class-admin.php:102
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:117
+#: src/editor/lightbox-panel.js:653
+msgid "Lightbox"
+msgstr ""
+
+#: includes/class-admin.php:120
+msgid "Open every image in the lightbox"
+msgstr ""
+
+#: includes/class-admin.php:121
+msgid "On by default. Every Image and Gallery block on the site opens in the lightbox, including old posts. Left alone: images that link to a page or open their file in a new tab, images not from the media library, images whose shorter side is under 150 pixels, images in the header, footer and widget areas, and blocks switched off in their own Lightbox panel."
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Opening animation"
+msgstr ""
+
+#: includes/class-admin.php:125
+msgid "Devices set to reduce motion always get a simple fade."
+msgstr ""
+
+#: includes/class-admin.php:127
+msgid "Zoom from the image"
+msgstr ""
+
+#: includes/class-admin.php:128
+msgctxt "lightbox opening animation"
+msgid "Fade"
+msgstr ""
+
+#: includes/class-admin.php:129
+msgctxt "lightbox opening animation"
+msgid "None"
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "Background color"
+msgstr ""
+
+#: includes/class-admin.php:133
+msgid "Background opacity"
+msgstr ""
+
+#: includes/class-admin.php:133
+msgid "From 0 for see through to 100 for solid."
+msgstr ""
+
+#: includes/class-admin.php:134
+msgid "Show captions in the lightbox"
+msgstr ""
+
+#: includes/class-admin.php:135
+msgid "Show the image counter in galleries"
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "Go back to the first image after the last"
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Allow zooming in"
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Pinch, double tap, click or the zoom button. Every image can zoom to twice its size."
+msgstr ""
+
+#: includes/class-admin.php:138
+msgid "Show the full screen button"
+msgstr ""
+
+#: includes/class-admin.php:138
+msgid "Hidden on browsers without full screen support, such as Safari on iPhone."
+msgstr ""
+
+#: includes/class-admin.php:139
+msgid "Show the download button"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "Show thumbnails in galleries"
+msgstr ""
+
+#: includes/class-admin.php:141
+msgid "Show the slideshow button in galleries"
+msgstr ""
+
+#: includes/class-admin.php:142
+msgid "Seconds per slide in the slideshow"
+msgstr ""
+
+#: includes/class-admin.php:144
+msgid "Give every image its own link"
+msgstr ""
+
+#: includes/class-admin.php:145
+msgid "Adds #swig- and the image ID to the address while an image is open, so visitors can share a link that opens that image. Images added from a web address have no ID and get no link."
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Gallery defaults"
+msgstr ""
+
+#: includes/class-admin.php:151
+msgid "Used by every Gallery block that has no setting of its own in its Layout panel."
+msgstr ""
+
+#: includes/class-admin.php:154
+#: src/editor/layout-panel.js:446
+msgid "Hover effect"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgctxt "gallery hover effect"
+msgid "None"
+msgstr ""
+
+#: includes/class-admin.php:158
+msgctxt "gallery hover effect"
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-admin.php:159
+msgctxt "gallery hover effect"
+msgid "Fade"
+msgstr ""
+
+#: includes/class-admin.php:163
+#: src/editor/layout-panel.js:458
+msgid "Captions"
+msgstr ""
+
+#: includes/class-admin.php:164
+msgid "Masonry, justified rows and carousel always show captions on the image."
+msgstr ""
+
+#: includes/class-admin.php:166
+#: src/editor/layout-panel.js:49
+msgid "On the image, faded"
+msgstr ""
+
+#: includes/class-admin.php:167
+#: src/editor/layout-panel.js:50
+msgid "On the image, dark bar"
+msgstr ""
+
+#: includes/class-admin.php:168
+#: src/editor/layout-panel.js:51
+msgid "Below the image"
+msgstr ""
+
+#: includes/class-admin.php:172
+msgid "When to show captions"
+msgstr ""
+
+#: includes/class-admin.php:173
+#: src/editor/layout-panel.js:485
+msgid "Touch screens have no hover, so they always show captions."
+msgstr ""
+
+#: includes/class-admin.php:175
+#: src/editor/layout-panel.js:55
+msgid "Always"
+msgstr ""
+
+#: includes/class-admin.php:176
+#: src/editor/layout-panel.js:56
+msgid "On hover"
+msgstr ""
+
+#: includes/class-admin.php:177
+#: src/editor/layout-panel.js:57
+msgid "Hide on hover"
+msgstr ""
+
+#: includes/class-admin.php:180
+msgid "Justified row height in pixels"
+msgstr ""
+
+#: includes/class-admin.php:180
+#: src/editor/layout-panel.js:436
+msgid "Phones use 60% of this height."
+msgstr ""
+
+#: includes/class-admin.php:308
+msgid "To use the lightbox or a layout on one block, select the Image or Gallery block in the editor and open the Settings tab, the gear icon, in the block sidebar. The Lightbox and Layout panels are there. The settings below are the defaults for the whole site."
+msgstr ""
+
+#: includes/class-assets.php:139
+msgid "Enlarged image"
+msgstr ""
+
+#: includes/class-assets.php:140
+msgid "This image could not be loaded."
+msgstr ""
+
+#: includes/class-assets.php:141
+msgid "Open the image file"
+msgstr ""
+
+#: includes/class-assets.php:142
+msgid "Close"
+msgstr ""
+
+#: includes/class-assets.php:143
+msgid "Previous image"
+msgstr ""
+
+#: includes/class-assets.php:144
+msgid "Next image"
+msgstr ""
+
+#: includes/class-assets.php:145
+msgid "Zoom in"
+msgstr ""
+
+#: includes/class-assets.php:146
+msgid "Zoom out"
+msgstr ""
+
+#: includes/class-assets.php:147
+msgid "Full screen"
+msgstr ""
+
+#: includes/class-assets.php:148
+msgid "Exit full screen"
+msgstr ""
+
+#: includes/class-assets.php:149
+msgid "Download image"
+msgstr ""
+
+#: includes/class-assets.php:150
+msgid "Start slideshow"
+msgstr ""
+
+#: includes/class-assets.php:151
+msgid "Pause slideshow"
+msgstr ""
+
+#. translators: 1: Current image number, 2: Total number of images.
+#: includes/class-assets.php:153
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr ""
+
+#. translators: %1$s: Image number.
+#: includes/class-assets.php:155
+#, php-format
+msgid "Show image %1$s"
+msgstr ""
+
+#: includes/class-editor.php:65
+msgid "Addresses of the files from before the image was edited."
+msgstr ""
+
+#: includes/class-layouts.php:708
+msgctxt "screen reader role name"
+msgid "carousel"
+msgstr ""
+
+#: includes/class-layouts.php:719
+msgid "Image carousel"
+msgstr ""
+
+#. translators: %1$s: Carousel number on the page.
+#: includes/class-layouts.php:721
+#, php-format
+msgid "Image carousel %1$s"
+msgstr ""
+
+#: includes/class-layouts.php:742
+msgctxt "screen reader role name"
+msgid "slide"
+msgstr ""
+
+#. translators: 1: Slide number, 2: Total number of slides.
+#: includes/class-layouts.php:744
+#, php-format
+msgctxt "slide position"
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: includes/class-layouts.php:829
+#: src/editor/layout-panel.js:146
+msgid "Slides"
+msgstr ""
+
+#: includes/class-layouts.php:852
+msgid "Previous slides"
+msgstr ""
+
+#: includes/class-layouts.php:853
+msgid "Next slides"
+msgstr ""
+
+#: includes/class-layouts.php:860
+msgid "Stop automatic sliding"
+msgstr ""
+
+#: includes/class-layouts.php:861
+msgid "Start automatic sliding"
+msgstr ""
+
+#. translators: %1$s: Page number in the carousel.
+#: includes/class-layouts.php:870
+#, php-format
+msgid "Go to page %1$s"
+msgstr ""
+
+#. translators: 1: Page number, 2: Total number of pages.
+#: includes/class-layouts.php:875
+#, php-format
+msgctxt "carousel page counter"
+msgid "%1$s of %2$s"
+msgstr ""
+
+#. translators: 1: Image number, 2: Number of images in the gallery.
+#: includes/class-lightbox.php:1694
+#, php-format
+msgid "Enlarge image %1$d of %2$d"
+msgstr ""
+
+#: includes/class-lightbox.php:1705
+msgid "Enlarge image"
+msgstr ""
+
+#. translators: %s: Image alt text, caption or title.
+#: includes/class-lightbox.php:1707
+#, php-format
+msgid "Enlarge image: %s"
+msgstr ""
+
+#: includes/class-plugin.php:52
+msgid "ShivWeb Image Gallery is missing its built files, so it leaves your images and galleries as they are. Install it from WordPress.org, or run npm run build in its folder."
+msgstr ""
+
+#: src/editor/layout-panel.js:43
+msgid "None"
+msgstr ""
+
+#: src/editor/layout-panel.js:44
+msgid "Zoom"
+msgstr ""
+
+#: src/editor/layout-panel.js:45
+msgid "Fade"
+msgstr ""
+
+#. translators: %s: The site wide value, for example Zoom.
+#: src/editor/layout-panel.js:74
+#, js-format
+msgid "Site default (%s)"
+msgstr ""
+
+#: src/editor/layout-panel.js:89
+msgid "Shows every image in its own shape at the chosen resolution. Captions sit on the image."
+msgstr ""
+
+#: src/editor/layout-panel.js:94
+msgid "Rows of similar height that fill the width; a very wide or tall image can stand alone. Rows can start up to 40% lower than the row height where that lets photos share a row. Captions sit on the image."
+msgstr ""
+
+#: src/editor/layout-panel.js:99
+msgid "The Aspect ratio setting above sets the slide shape. Original uses 4:3."
+msgstr ""
+
+#: src/editor/layout-panel.js:147
+msgid "Columns"
+msgstr ""
+
+#: src/editor/layout-panel.js:149
+msgid "Slides shown on desktops. To set tablets and phones, switch the preview at the top of the editor to Tablet or Mobile."
+msgstr ""
+
+#: src/editor/layout-panel.js:153
+msgid "Columns on desktops. To set tablets and phones, switch the preview at the top of the editor to Tablet or Mobile."
+msgstr ""
+
+#: src/editor/layout-panel.js:167
+msgid "Columns on tablets"
+msgstr ""
+
+#: src/editor/layout-panel.js:168
+msgid "Columns on phones"
+msgstr ""
+
+#: src/editor/layout-panel.js:172
+msgid "Slides on tablets"
+msgstr ""
+
+#: src/editor/layout-panel.js:173
+msgid "Slides on phones"
+msgstr ""
+
+#: src/editor/layout-panel.js:180
+msgid "Empty keeps the WordPress default."
+msgstr ""
+
+#. translators: %s: Number of columns.
+#: src/editor/layout-panel.js:186
+#, js-format
+msgid "Empty uses %s."
+msgstr ""
+
+#: src/editor/layout-panel.js:318
+#: src/editor/layout-panel.js:322
+msgid "Layout"
+msgstr ""
+
+#: src/editor/layout-panel.js:327
+msgid "Grid"
+msgstr ""
+
+#: src/editor/layout-panel.js:331
+msgid "Masonry"
+msgstr ""
+
+#: src/editor/layout-panel.js:335
+msgid "Justified rows"
+msgstr ""
+
+#: src/editor/layout-panel.js:342
+msgid "Carousel"
+msgstr ""
+
+#: src/editor/layout-panel.js:357
+msgid "Show arrows"
+msgstr ""
+
+#: src/editor/layout-panel.js:370
+msgid "Show dots"
+msgstr ""
+
+#: src/editor/layout-panel.js:380
+msgid "Go back to the start after the last slide"
+msgstr ""
+
+#: src/editor/layout-panel.js:394
+msgid "Slide automatically every (seconds)"
+msgstr ""
+
+#: src/editor/layout-panel.js:406
+msgid "0 turns it off. It pauses on hover and focus, and visitors can stop it. Devices set to reduce motion never start it."
+msgstr ""
+
+#: src/editor/layout-panel.js:418
+msgid "Row height"
+msgstr ""
+
+#: src/editor/layout-panel.js:471
+msgid "Show captions"
+msgstr ""
+
+#: src/editor/layout-panel.js:481
+msgid "Captions below the image are always shown."
+msgstr ""
+
+#: src/editor/layout-panel.js:526
+msgid "Crop focus"
+msgstr ""
+
+#: src/editor/layout-panel.js:529
+msgid "Part of the image to keep in view"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:466
+msgid "Images link to their attachment pages. Change Link settings to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:470
+msgid "This image links somewhere else. Remove the link to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:475
+msgid "Off because this image has a link setting the lightbox does not know. Set its link again in the block toolbar to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:481
+msgid "Off because this gallery has a no-lightbox class under Advanced. Remove the class to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:485
+msgid "Off because this image has a no-lightbox class under Advanced. Remove the class to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:490
+msgid "This image is stored inside the page, not as a file, so there is nothing to open in the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:495
+msgid "This image is not at a web address, so there is nothing to open in the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:500
+msgid "Off because the gallery has a no-lightbox class under Advanced. Remove the class from the gallery to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:505
+msgid "Follows the gallery setting."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:510
+msgid "Off because images in the header, footer and widget areas are left alone. Switch it on here to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:515
+msgid "Off because this image is not from the media library. Switch it on here to use the lightbox."
+msgstr ""
+
+#. translators: %d: Size in pixels, such as 150.
+#: src/editor/lightbox-panel.js:522
+#, js-format
+msgid "Off because this image is under %d pixels on its shorter side. Switch it on here to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:529
+msgid "Off because Enlarge on click was switched off for this image. Switch it on here to use the lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:535
+msgid "Off because these images open their file in a new tab. Switch it on here to use the lightbox instead."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:539
+msgid "Off because this image opens its file in a new tab. Switch it on here to use the lightbox instead."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:544
+msgid "On because Enlarge on click was set before."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:549
+msgid "On for every image on this site by default. Switch it off here for this block only, or change the default in Settings > ShivWeb Image Gallery."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:554
+msgid "Off because the lightbox is off for the whole site. Switch it on here for this block only, or change the default in Settings > ShivWeb Image Gallery."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:560
+msgid "This gallery has a no-lightbox class under Advanced, so its images open in the WordPress lightbox instead. Remove the class to use this lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:564
+msgid "This image has a no-lightbox class under Advanced, so it opens in the WordPress lightbox instead. Remove the class to use this lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:569
+msgid "The gallery has a no-lightbox class under Advanced, so this image opens in the WordPress lightbox instead. Remove the class from the gallery to use this lightbox."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:574
+msgid "Opens in the WordPress lightbox, because Enlarge on click is on for it."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:580
+msgid "On, in the WordPress lightbox, because the theme switches Enlarge on click on for every image. Switch it off here to turn it off for this gallery."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:584
+msgid "On, in the WordPress lightbox, because the theme switches Enlarge on click on for every image. Switch it off here to turn it off for this image."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:590
+msgid "Set for this gallery. Images inside can still be switched one by one."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:594
+msgid "Set for this image."
+msgstr ""
+
+#: src/editor/lightbox-panel.js:635
+msgid "Follow the gallery"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:636
+msgid "Use the default"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:641
+msgid "Remove the saved choice for this block (On)"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:645
+msgid "Remove the saved choice for this block (Off)"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:659
+msgid "Open images in a lightbox"
+msgstr ""
+
+#: src/editor/lightbox-panel.js:663
+msgid "Open in a lightbox"
+msgstr ""

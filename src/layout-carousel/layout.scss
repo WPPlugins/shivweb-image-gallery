@@ -1,0 +1,258 @@
+@use "../layouts/shared" as *;
+
+// Carousel. A scroll snap track, so swipe, trackpad and keyboard work
+// without JavaScript. The server prints the arrows, dots and pause button
+// hidden, and the carousel script shows them. Every control rule matches
+// that printed HTML, so tools that remove unused CSS keep them.
+
+#{$gallery}.swig-carousel {
+	display: block;
+
+	> .swig-viewport {
+		position: relative;
+	}
+
+	.swig-track,
+	&.block-editor-block-list__layout {
+		display: flex;
+		flex-wrap: nowrap;
+		gap: var(--swig-gap);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-behavior: smooth;
+	}
+
+	// The scrollbar hides only while arrows or dots are on show. Without
+	// the script, with both switched off, or with a page counter in place
+	// of the dots, mouse users keep it.
+	&:has(.swig-arrow:not([hidden]), .swig-dot-list:not([hidden]) > .swig-dot:not([hidden])) .swig-track {
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	.swig-track:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	// No ring from a theme's :focus rule after a click on a slide.
+	.swig-track:focus:not(:focus-visible) {
+		outline: none;
+	}
+
+	#{$image} {
+		flex: 0 0 calc((100% - (var(--swig-c) - 1) * var(--swig-gap)) / var(--swig-c));
+		width: auto;
+		aspect-ratio: var(--swig-slide-r, 4 / 3);
+		scroll-snap-align: start;
+	}
+
+	&.block-editor-block-list__layout > .block-list-appender {
+		flex: 0 0 auto;
+		align-self: center;
+	}
+
+	// :not(#swig-image) beats theme rules that style every button.
+	:is(.swig-arrow, .swig-autoplay, .swig-dot):not(#swig-image) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+
+		// No ring from a theme's :focus rule after a mouse click.
+		&:focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+
+		svg {
+			width: 20px;
+			height: 20px;
+			fill: none;
+			stroke: currentcolor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+	}
+
+	.swig-arrow:not(#swig-image) {
+		position: absolute;
+		z-index: 1;
+		top: 50%;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 92%);
+		color: #111;
+		box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+		transform: translateY(-50%);
+		transition: background-color 0.2s ease, color 0.2s ease;
+
+		// At the ends, without loop: dimmed, but still in place, focusable
+		// and catching clicks, so focus stays and a click opens no image.
+		// Only the plate and the icon fade, never the focus ring.
+		&[aria-disabled="true"] {
+			background: rgb(255 255 255 / 50%);
+			color: rgb(17 17 17 / 35%);
+			cursor: default;
+
+			&:focus-visible {
+				outline-color: #111;
+			}
+		}
+	}
+
+	.swig-prev {
+		inset-inline-start: 8px;
+	}
+
+	.swig-next {
+		inset-inline-end: 8px;
+	}
+
+	// The chevron points back. Next turns it, the other way round in
+	// right to left text. Separate rules, so a browser without :dir()
+	// still gets left to right right.
+	.swig-next svg {
+		transform: scaleX(-1);
+	}
+
+	.swig-next:dir(rtl) svg {
+		transform: none;
+	}
+
+	.swig-prev:dir(rtl) svg {
+		transform: scaleX(-1);
+	}
+
+	// Hidden when everything fits on one page. Only the shown bar sets
+	// display, so the browser's own [hidden] style needs no rule here. It
+	// keeps its room only at sizes where the slides do not all fit
+	// (--swig-n is the slide count), so nothing below it moves when the
+	// script shows or hides it.
+	> .swig-dots:where(:not([hidden])) {
+		--swig-more: clamp(0, var(--swig-n, 99) - var(--swig-c), 1);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: calc(24px * var(--swig-more));
+		margin-top: calc(8px * var(--swig-more));
+	}
+
+	// Many pages: "3 of 48" instead of the dots.
+	.swig-count {
+		font-size: 0.875em;
+		line-height: 24px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.swig-dot-list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	.swig-autoplay:not(#swig-image) {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		background: none;
+		color: inherit;
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	// A 24px target with a 10px ring inside, big enough to tap. Rings in
+	// the full text colour, and the current page filled. Borders keep their
+	// colour in forced colours mode.
+	.swig-dot:not(#swig-image) {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		background: none;
+		color: inherit;
+
+		&::before {
+			content: "";
+			box-sizing: border-box;
+			width: 10px;
+			height: 10px;
+			border: 2px solid currentcolor;
+			border-radius: 50%;
+		}
+
+		&[aria-current="true"]::before {
+			background: currentcolor;
+		}
+	}
+}
+
+// Forced colours drop backgrounds and text colours, so the current dot
+// gets a system colour and a dimmed arrow a grey icon.
+@media (forced-colors: active) {
+	#{$gallery}.swig-carousel .swig-arrow:not(#swig-image)[aria-disabled="true"] svg {
+		forced-color-adjust: none;
+		stroke: GrayText;
+	}
+
+	#{$gallery}.swig-carousel .swig-dot:not(#swig-image)[aria-current="true"]::before {
+		forced-color-adjust: none;
+		border-color: Highlight;
+		background: Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#{$gallery}.swig-carousel .swig-track {
+		scroll-behavior: auto;
+	}
+}
+
+// With the Gallery block's Crop images to fit switched off, each slide
+// shows its whole image inside the slide shape.
+#{$gallery}.swig-carousel:not(.is-cropped) #{$image} {
+	--swig-fit: contain;
+}
+
+// On paper every slide prints, in rows of the same slide width, and the
+// buttons do not. Same selectors as the screen rules, so these win.
+@media print {
+	#{$gallery}.swig-carousel {
+
+		.swig-track {
+			flex-wrap: wrap;
+			overflow: visible;
+			scroll-snap-type: none;
+		}
+
+		> .swig-dots,
+		:is(.swig-arrow, .swig-autoplay, .swig-dot):not(#swig-image) {
+			display: none;
+		}
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"name": "shivweb-image-gallery",
+	"version": "1.0.0",
+	"private": true,
+	"description": "A fast lightbox and extra gallery layouts for the core Image and Gallery blocks.",
+	"license": "GPL-2.0-or-later",
+	"files": [
+		"build",
+		"includes",
+		"languages",
+		"src",
+		"LICENSE",
+		"package.json",
+		"readme.txt",
+		"shivweb-image-gallery.php",
+		"uninstall.php",
+		"webpack.config.js"
+	],
+	"scripts": {
+		"build": "wp-scripts build && node -e \"for (const f of ['layouts', 'layout-masonry', 'layout-justified', 'layout-carousel']) require('fs').rmSync('build/' + f + '.js', { force: true })\"",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"lint:php": "composer lint",
+		"plugin-zip": "npm run build && wp-scripts plugin-zip"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "36.0.0"
+	}
+}

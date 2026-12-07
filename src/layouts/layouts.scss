@@ -1,0 +1,185 @@
+// Gallery captions, hover effects and what the plugin layouts share.
+// Pure CSS. Each layout has its own small stylesheet in src/layout-*,
+// which the plugin loads only with galleries that use that layout.
+
+// Rules that change per device live in Layouts::breakpoint_css(), which
+// builds them from the site's own viewport settings, the same ones core
+// uses for responsive styles. Media queries cannot read CSS variables, so
+// they cannot sit in these static files.
+
+@use "shared" as *;
+
+#{$gallery} {
+	// The server writes a column gap of its own where core's would not
+	// do: in masonry, a percent in container units; in masonry and
+	// justified rows, 0px for a zero core passes on without a unit.
+	// Elsewhere core's variable applies.
+	--swig-gap: var(--swig-col-gap, var(--wp--style--unstable-gallery-gap, 16px));
+	// The gap between rows, when the server or the editor writes one
+	// apart from the gap between columns.
+	--swig-rgap: var(--swig-row-gap, var(--swig-gap));
+	--swig-c: var(--swig-cols, 3);
+
+	// The keyboard focus ring of the link around an image: white with
+	// black inside it, so one of the two shows on any photo. Both sit
+	// inside the image, where a carousel track or a neighbour cannot clip
+	// them. Links in captions keep the theme's ring.
+	#{$image} > a:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: -2px;
+
+		img {
+			outline: 2px solid #000;
+			outline-offset: -4px;
+		}
+	}
+}
+
+// Masonry, justified rows and carousel set the size of each image's space
+// and the image fills it. A caption below the image, as with the Rounded
+// style or a border, takes its height from the image, and object-fit crops
+// the image, so the figure never grows past its space. The image keeps at
+// least half of it, and a longer caption scrolls, as core's own captions
+// on the image do.
+
+#{$gallery}:is(.swig-masonry, .swig-justified, .swig-carousel) #{$image} {
+	min-height: 0;
+	margin: 0;
+
+	> a,
+	> img {
+		flex: 1 1 0;
+		min-height: 50%;
+	}
+
+	> figcaption {
+		min-height: 0;
+		overflow: auto;
+	}
+
+	// Core's caption scrollbar is white for captions on the photo; below
+	// the photo it has to show on the page too.
+	&:is(.is-style-rounded, .has-custom-border) > figcaption {
+		scrollbar-color: currentcolor transparent;
+	}
+
+	> a {
+		display: block;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		// Lazy load plugins give images that wait to load a minimum width.
+		min-width: 0;
+		height: 100%;
+		// An image of unknown shape shows whole.
+		object-fit: var(--swig-fit, cover);
+	}
+}
+
+// Crop focus preview in the editor. The site sets object-position on the
+// image directly.
+
+.wp-block-gallery figure.wp-block-image[style*="--swig-focal"] img {
+	object-position: var(--swig-focal);
+}
+
+// Caption styles. Overlay is core's own look and needs no rules.
+
+#{$gallery}.swig-caption-bar #{$image} {
+
+	&::before {
+		content: none;
+	}
+
+	figcaption {
+		padding: 0.5em 1em;
+		background: rgb(0 0 0 / 55%);
+		text-shadow: none;
+	}
+}
+
+#{$gallery}.swig-caption-below #{$image} {
+
+	&::before {
+		content: none;
+	}
+
+	figcaption {
+		position: static;
+		flex: initial;
+		padding: 0.5em 0 0;
+		background: none;
+		color: inherit;
+		text-shadow: none;
+	}
+}
+
+// Captions on hover. Touch screens have no hover, so captions stay
+// visible there.
+
+@media (hover: hover) {
+	#{$gallery}.swig-caption-hover #{$image} {
+
+		&::before,
+		figcaption {
+			opacity: 0;
+			transition: opacity 0.2s ease;
+		}
+
+		&:is(:hover, :focus-within)::before,
+		&:is(:hover, :focus-within) figcaption {
+			opacity: 1;
+		}
+	}
+
+	#{$gallery}.swig-caption-hide-on-hover #{$image} {
+
+		&::before,
+		figcaption {
+			transition: opacity 0.2s ease;
+		}
+
+		&:is(:hover, :focus-within)::before,
+		&:is(:hover, :focus-within) figcaption {
+			opacity: 0;
+		}
+	}
+}
+
+// Hover effects.
+
+#{$gallery}.swig-hover-zoom #{$image} {
+	overflow: hidden;
+
+	img {
+		transition: transform 0.4s ease;
+	}
+}
+
+#{$gallery}.swig-hover-fade #{$image} img {
+	transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+	#{$gallery}.swig-hover-zoom #{$image}:hover img {
+		transform: scale(1.06);
+	}
+
+	#{$gallery}.swig-hover-fade #{$image}:hover img {
+		opacity: 0.8;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#{$gallery} #{$image} img,
+	#{$gallery} #{$image} figcaption,
+	#{$gallery} #{$image}::before {
+		transition: none;
+	}
+
+	#{$gallery}.swig-hover-zoom #{$image}:hover img {
+		transform: none;
+	}
+}
